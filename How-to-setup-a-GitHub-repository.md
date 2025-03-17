@@ -47,3 +47,6 @@ jobs:
 In the example above, the pipeline triggers on `main` commits (this can be any branch name). Takes `TEMPLATE_PATH` contents from the trigger branch. Checks out `DEST_BRANCH` using `SA_TOKEN` as a auth token. Then adds `source.repository`, `user.idpID` and `user.username` to the `TEMPLATE_PATH` file and commits the changes.
 
 These changes will then be picked up by ArgoCD and passed to the Controller.
+A workflow event is summarised below:
+
+![image](https://github.com/user-attachments/assets/8233d6a9-1ad3-4bcd-829f-b4ff4a957d38)
