@@ -21,6 +21,14 @@ Once created, we would need to take note of the `Client ID`, create a `Client Se
 
 See how to setup the controller's secrets [here](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Quick-start).
 
+### Secrets
+Secrets will be used by the Federated Node ecosystem to link the node's users in Keycloak to the GitHub IdP. See the [How to deploy](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/How-to-deploy) page.
+
+### Private Key
+Private keys for an app are a `.pem` file format. This will be used by the controller as a secret to push results to a github repository. It would firstly need to be exchanged for an access token, which then can be used to perform actions. 
+
+For local testing, the [jwt.sh](https://github.com/Aridhia-Open-Source/federated-node-task-controller/blob/main/scripts/jwt.sh) script can be re-used for creating the token then used by the github CLI tool.
+
 In case we want to restrict usage of this app to a selected list of IPs, this can be done by the `IP allow list` at the bottom of the App configuration page.
 
 ## Pipeline template
