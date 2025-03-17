@@ -70,7 +70,7 @@ curl --location "${FEDERATED_NODE}/datasets/token_transfer" \
 ```
 
 ## On GitHub
-_ASSUMPTION_: the github repo has been setup with the required pipelines, see the example repo [here](https://github.com/Aridhia-Open-Source/Federated-Node-Example-App/tree/pipe-test/.github/workflows)
+_ASSUMPTION_: the github repo has been setup with the required pipelines, see the example repo [here](https://github.com/Aridhia-Open-Source/Federated-Node-Example-App/blob/pipe-test/.github/workflows/triggertask.yml)
 
 Once the user has been created on the FN, a PR can be created targeting the file and branch monitored by ArgoCD with the required info. Upon approval and merge, the pipeline should append the pr author info to the file, and argoCD will apply those changes to the cluster.
 
