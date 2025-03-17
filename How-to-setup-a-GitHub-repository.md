@@ -9,7 +9,7 @@ Apps can be installed at a repository level, and organizational level. In the la
 
 The expected App permissions are:
 - Repository
-  - Contents: Read and Write
+  - Contents: Read and Write (To push results to a repo. Use `Read Only` if the setup requires two different apps for results and argoCD monitoring)
   - Metadata: Read Only (default)
   - Pull Requests: Read and Write
 - Organization
