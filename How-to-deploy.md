@@ -5,10 +5,11 @@ Luckily there is an automation in place to take care of this. The only pre-requi
 ```sh
 GH_SECRET=""
 GH_CLIENT_ID=""
-kubectl create secret generic github-app -n fn-controller --from-literal "GH_SECRET=$GH_SECRET" --from-literal "GH_CLIENT_ID=$GH_CLIENT_ID"
+FN_NAMESPACE=$(helm list -A -o json | jq -r '.[] | select(.name=="federatednode") | .namespace')
+
+kubectl create secret generic github-app -n $FN_NAMESPACE --from-literal "GH_SECRET=$GH_SECRET" --from-literal "GH_CLIENT_ID=$GH_CLIENT_ID"
 ```
-Just make sure the `fn-controller` namespace matches the one in your values file under `namespaces.controller`.
-If none is specified `fn-controller` is the default value.
+By creating it in the federated node namespace, the controller will be able to "copy" it to the appropriate namespace. This is done to avoid conflicts with the controller namespace creation, as helm deems it as unusable due to missing ownership annotations/labels.
 
 Once the secret has been created set in the values file as follows:
 ```yaml
