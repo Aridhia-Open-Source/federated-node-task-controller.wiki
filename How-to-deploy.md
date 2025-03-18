@@ -63,7 +63,9 @@ When deployed with the Federated Node, only the secret has to be setup.
 ## Usage
 There are 2 things to setup:
 - ArgoCD monitoring the repository/branch where the CRD is stored (and subjected to the PR-pipeline process)
-- Let the controller know where to find credentials details for the repo on where to push the results (can be some other than the previous step)
+- Let the controller know where to find credentials details for the target on where to push the results.
+
+One example can be a GitHub repository:
 
 A github apps private key as a secret is required. Make sure the `.pem` file is named `key.pem`, and run the following to create a secret. Instead of `ghpk` it should be the a lowercase string with the format `organization`-`repository`.
 
@@ -79,3 +81,5 @@ CLIENT_ID="githubAppClientId"
 kubectl create secret generic ghpk -n fn-controller --from-file scripts/key.pem --from-literal "GH_CLIENT_ID=$CLIENT_ID"
 ```
 This allows the controller to be able to checkout the repository where the results should be pushed to.
+
+More details and options in [here](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery)
