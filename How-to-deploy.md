@@ -20,21 +20,8 @@ idp:
     clientid_key: GH_CLIENT_ID
 ```
 Of course, use the secret name and key names used in the bash command above.
-One more secret (if applicable) to create is related to the additional result delivery destination that is not github.
 
-Create a secret with whichever name you prefer, and then add the label with the url it should be used on.
-
-To make it as broad as possible, the url should not include `http://` or `https://`. Basically the hostname.
-```sh
-secret_name="super-secret"
-url=""
-token=""
-
-kubectl create secret generic -n fn-controller "${secret_name}" --from-literal="auth=${token}"
-
-kubectl label secret "${secret_name}" -n fn-controller "url=${url}"
-```
-
+One more secret to be created is related to the automatic result delivery destination. See [Automatic Result Delivery](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery) for the details.
 
 Then deploy as follows:
 
