@@ -1,4 +1,4 @@
-## Deploy
+## Pre-requisites
 In order to have it working, GitHub should be added as an Identity Provider on Keycloak.
 
 Luckily there is an automation in place to take care of this. The only pre-requisite is a secret with the github app secret and client id. It can be created following the template below:
@@ -23,7 +23,7 @@ Of course, use the secret name and key names used in the bash command above.
 
 One more secret to be created is related to the automatic result delivery destination. See [Automatic Result Delivery](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery) for the details.
 
-Then deploy as follows:
+## Deploy
 
 ### STANDALONE
 
