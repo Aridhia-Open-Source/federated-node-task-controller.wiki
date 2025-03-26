@@ -5,6 +5,9 @@ Luckily there is an automation in place to take care of this. The only pre-requi
 ```sh
 GH_SECRET=""
 GH_CLIENT_ID=""
+# If deploying with argo:
+FN_NAMESPACE=$(argocd app list --port-forward --port-forward-namespace=argocd -o json | jq -r '.[] | select(.metadata.name=="task-triggers") | .spec.destination.namespace // "default"')
+# Or plain helm
 FN_NAMESPACE=$(helm list -A -o json | jq -r '.[] | select(.name=="federatednode") | .namespace')
 
 kubectl create secret generic github-app -n $FN_NAMESPACE --from-literal "GH_SECRET=$GH_SECRET" --from-literal "GH_CLIENT_ID=$GH_CLIENT_ID"
