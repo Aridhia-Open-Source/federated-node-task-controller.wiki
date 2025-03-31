@@ -18,7 +18,7 @@ A GitHub apps private key as a kubernetes secret is required. Make sure the `.pe
 
 You can use this snippet to format the secret name:
 ```bash
-python -c "import re; repository=input('Enter repo name:\n');print(re.sub(r'[\W_]+','-', repository.lower()))"
+python3 -c "import re; repository=input('Enter repo name:\n');print(re.sub(r'[\W_]+','-', repository.lower()))"
 ```
 
 You will also need the client id from the github app so you can apply it as environment variable.
