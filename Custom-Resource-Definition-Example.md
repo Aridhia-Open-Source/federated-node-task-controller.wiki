@@ -6,12 +6,10 @@ kind: Analytics
 metadata:
   name: test-task-1
 spec:
-  dataset:
-    name: testing2
-  image: aridhia-open-source/rtest:latest-dev
+  db_query:
+    query: "SELECT * FROM carspeed"
+    dialect: "postgres"
+  image: aridhia-open-source/rtest:3.0-dev
   project: project1
-  results:
-    git:
-      repository: Aridhia-Open-Source/Federated-Node-Example-App
 ```
 Everything under `spec` should be provided by the user/researcher.
