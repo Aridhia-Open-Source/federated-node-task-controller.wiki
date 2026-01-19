@@ -1,4 +1,6 @@
 ## Pre-requisites
+
+### IdP (Identity Provider)
 In order to have it working, GitHub should be added as an Identity Provider on Keycloak.
 
 Luckily there is an automation in place to take care of this. The only pre-requisite is a secret with the github app secret and client id. It can be created following the template below:
@@ -9,7 +11,9 @@ GH_CLIENT_ID=""
 FN_NAMESPACE=$(argocd app list --port-forward --port-forward-namespace=argocd -o json | jq -r '.[] | select(.metadata.name=="task-triggers") | .spec.destination.namespace // "default"')
 # Or plain helm
 FN_NAMESPACE=$(helm list -A -o json | jq -r '.[] | select(.name=="federatednode") | .namespace')
-
+```
+Then, create the secret to allow IdP sync
+```sh
 kubectl create secret generic github-app -n $FN_NAMESPACE --from-literal "GH_SECRET=$GH_SECRET" --from-literal "GH_CLIENT_ID=$GH_CLIENT_ID"
 ```
 By creating it in the federated node namespace, the controller will be able to "copy" it to the appropriate namespace. This is done to avoid conflicts with the controller namespace creation, as helm deems it as unusable due to missing ownership annotations/labels.
@@ -25,6 +29,27 @@ idp:
 Of course, use the secret name and key names used in the bash command above.
 
 One more secret to be created is related to the automatic result delivery destination. See [Automatic Result Delivery](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery) for the details.
+
+### GitHub user link
+Slightly related to the above, it just focuses on getting the PR author so it can be matched with the permissions granted within the FederatedNode
+
+This secret will work similarily to the automatic delivery. If the task trigger repository is the same as the result delivery, then this step needs to be done only once.
+
+Follow the [automatic delivery wiki page](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery#github-delivery) on how to set the secret up. Just remember to apply the correct repo name.
+
+#### Example
+If the tasks definitions are monitored by ArgoCD from `organization1/repository-1`, then a secret must be created with the name `organization1-repository-1`.
+
+```sh
+CLIENT_ID="githubAppClientId"
+kubectl create secret generic organization1-repository-1 -n fn-controller --from-file key.pem=scripts/key.pem --from-literal "GH_CLIENT_ID=$CLIENT_ID"
+```
+
+In the same deployment if the results will be delivered in another github repository, `organization2/repository-results`, a second secret should be created with the name `organization2-repository-results`.
+```sh
+CLIENT_ID="githubAppClientId"
+kubectl create secret generic organization2-repository-results -n fn-controller --from-file key.pem=scripts/key.pem --from-literal "GH_CLIENT_ID=$CLIENT_ID"
+```
 
 ## Deploy
 
