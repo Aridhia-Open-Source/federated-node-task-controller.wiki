@@ -6,6 +6,7 @@
 
 ## Using the Federated Node Task Controller
 
+* [Quick Start - =< 1.7.0](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Quick-start-1-8-0)
 * [Quick Start](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Quick-start)
 * [Custom Resource Definition](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Custom-Resource-Definition-Example)
 * [Automatic Results Delivery](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery)

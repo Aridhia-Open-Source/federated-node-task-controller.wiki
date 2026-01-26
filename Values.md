@@ -1,6 +1,7 @@
 |path|field|description|default|
 |-|-|-|-|
 |controller|tag|The docker image tag to use to deploy the controller. Mostly for deployment purpouses|Chart `AppVersion`|
+|controller|skipUserAuth |Toggle the user verification, which will require github idp, and permission granted via the FN api|`false`|
 |-|-|-|-|
 |fnalpine|tag|Tag for the helper docker image|3.19|
 |-|-|-|-|

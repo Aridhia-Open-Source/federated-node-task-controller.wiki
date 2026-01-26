@@ -28,10 +28,10 @@ CLIENT_ID="githubAppClientId"
 kubectl create secret generic ghpk -n fn-controller --from-file key.pem=scripts/key.pem --from-literal "GH_CLIENT_ID=$CLIENT_ID"
 ```
 This allows the controller to be able to checkout the repository where the results should be pushed to.
-One more secret (if applicable) to create is related to the additional result delivery destination that is not github.
+
 
 ## Other delivery
-It is possible for the controller to deliver the results automatically to other destinations. 
+It is possible for the controller to deliver the results automatically to other destinations.
 
 Just like the GitHub option, this requires a secret to exist with a label indicating the url/hostname involved.
 The secret name is whichever you prefer.
