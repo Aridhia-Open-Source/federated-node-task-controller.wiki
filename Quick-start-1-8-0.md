@@ -34,7 +34,6 @@ curl --location "${FEDERATED_NODE}/datasets/" \
 }'
 ```
 
-## N/A from v 1.8.0
 As output you would get an id to be used in the next request as `dataset_id` field.
 
 Replace the USER_EMAIL with the actual email address the user is going to use on github.
