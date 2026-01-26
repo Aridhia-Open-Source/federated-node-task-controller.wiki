@@ -1,6 +1,7 @@
 ## Pre-requisites
-
-### IdP (Identity Provider) - Optional from v 1.8.0
+<details>
+<summary>Only follow these steps, if you intend to set `controller.skipUserAuth` to false</summary>
+### IdP (Identity Provider) - Optional
 In order to have it working, GitHub should be added as an Identity Provider on Keycloak.
 
 Luckily there is an automation in place to take care of this. The only pre-requisite is a secret with the github app secret and client id.
@@ -21,7 +22,7 @@ Of course, use the secret name and key names used in the bash command above.
 
 One more secret to be created is related to the automatic result delivery destination. See [Automatic Result Delivery](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Automatic-results-delivery) for the details.
 
-### GitHub user link - Optional from v 1.8.0
+### GitHub user link - Optional
 Slightly related to the above, it just focuses on getting the PR author so it can be matched with the permissions granted within the FederatedNode
 
 This secret will work similarily to the automatic delivery. If the task trigger repository is the same as the result delivery, then this step needs to be done only once.
@@ -41,9 +42,15 @@ In the same deployment if the results will be delivered in another github reposi
 CLIENT_ID="githubAppClientId"
 kubectl create secret generic organization2-repository-results -n fn-controller --from-file key.pem=scripts/key.pem --from-literal "GH_CLIENT_ID=$CLIENT_ID"
 ```
+</details>
 
 ## Deploy
 
+### AS SUBCHART
+When deployed with the Federated Node, only the secret has to be setup.
+
+<details>
+<summary>Standalone deployment. Possible. But not much of use without a Federated Node</summary>
 ### STANDALONE
 
 Though the helm repo:
@@ -62,6 +69,4 @@ FN_NAMESPACE=$(helm list -A -o json | jq -r '.[] | select(.name=="federatednode"
 # Install
 helm install fn-task-controller fn-task-controller/fn-task-controller -f <custom_value.yaml> --namespace=$FN_NAMESPACE
 ```
-
-### AS SUBCHART
-When deployed with the Federated Node, only the secret has to be setup.
+</details>

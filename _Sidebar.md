@@ -1,6 +1,7 @@
 ## Getting Started
 
 * [How to deploy](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/How-to-deploy)
+* [How to deploy - =< 1.7.0](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/How-to-deploy-1-7-0)
 * [Setup a GitHub Repository](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/How-to-setup-a-GitHub-repository)
 * [Helm Chart values](https://github.com/Aridhia-Open-Source/federated-node-task-controller/wiki/Values)
 
