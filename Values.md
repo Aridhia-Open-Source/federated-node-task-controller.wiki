@@ -9,7 +9,7 @@
 |namespaces|keycloak|Namespace where the keycloak statefulset is (depends on the federated node values)|`keycloak`|
 |namespaces|tasks|Namespace where the tasks are created (depends on the federated node values)|`tasks`|
 |-|-|-|-|
-|storage|size|Amount of persistent storage to allocate|`1Gi`|
+|storage|capacity|Amount of persistent storage to allocate|`1Gi`|
 |storage.azure|secretName|Kubernetes secret name where the Azure Storage Account info are stored in|-|
 |storage.azure|shareName|Storage account file share name|-|
 |-|-|-|-|
