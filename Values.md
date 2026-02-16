@@ -1,15 +1,15 @@
 |path|field|description|default|
 |-|-|-|-|
+|installCRDs||Flag whether to install CRDs|`true`|
+|-|-|-|-|
 |controller|tag|The docker image tag to use to deploy the controller. Mostly for deployment purpouses|Chart `AppVersion`|
 |controller|skipUserAuth |Toggle the user verification, which will require github idp, and permission granted via the FN api|`true`|
 |-|-|-|-|
-|fnalpine|tag|Tag for the helper docker image|3.19|
+|namespaces|controller|Namespace where the controller will be deployed at|`fn-controller`|
+|namespaces|keycloak|Namespace where the keycloak statefulset is (depends on the federated node values)|`keycloak`|
+|namespaces|tasks|Namespace where the tasks are created (depends on the federated node values)|`tasks`|
 |-|-|-|-|
-|namespaces|controller|Namespace where the controller will be deployed at|fn-controller|
-|namespaces|keycloak|Namespace where the keycloak statefulset is (depends on the federated node values)|keycloak|
-|namespaces|tasks|Namespace where the tasks are created (depends on the federated node values)|tasks|
-|-|-|-|-|
-|storage|size|Amount of persistent storage to allocate|1Gi|
+|storage|size|Amount of persistent storage to allocate|`1Gi`|
 |storage.azure|secretName|Kubernetes secret name where the Azure Storage Account info are stored in|-|
 |storage.azure|shareName|Storage account file share name|-|
 |-|-|-|-|
@@ -19,8 +19,8 @@
 |-|-|-|-|
 |storage.local|path|Localhost path where the controller will use to persist data|-|
 |-|-|-|-|
-|resources.limits|cpu|Default resource maximum limit for CPU usage|200m|
-|resources.limits|memory|Default resource maximum limit for RAM usage|1Gi|
+|resources.limits|cpu|Default resource maximum limit for CPU usage|`200m`|
+|resources.limits|memory|Default resource maximum limit for RAM usage|`1Gi`|
 |-|-|-|-|
 |idp.github|secret_name|Kubernetes secret where the github app credentials are stored in|-|
 |idp.github|secret_key|Key within the kubernetes secret where the client secret is|-|
