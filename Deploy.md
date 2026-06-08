@@ -5,7 +5,6 @@ This guide assumes you have:
 - A working Federated Node (verified with [Post-Deploy Testing](https://github.com/Aridhia-Open-Source/PHEMS_federated_node/wiki/Post-Deploy-Testing))
 - Completed [GitHub Setup](./GitHub-Setup)
 
----
 
 ## How deployment works
 
@@ -15,7 +14,6 @@ The controller runs in its own namespace (`fn-controller` by default) and commun
 
 On first deployment, the chart automatically creates an internal system user (`controller@fn.com`) in Keycloak that the controller uses to authenticate its API calls to the FN backend. You don't need to create this user manually.
 
----
 
 ## 1. Enable outbound mode
 
@@ -25,7 +23,6 @@ Add to your `values.yaml`:
 outboundMode: true
 ```
 
----
 
 ## 2. Configure the Task Controller
 
@@ -105,7 +102,6 @@ fn-task-controller:
       auth_type: Bearer                   # or AzCopy, or Basic
 ```
 
----
 
 ## 3. Understanding `skipUserAuth`
 
@@ -116,7 +112,6 @@ The `controller.skipUserAuth` setting (default: `true`) controls whether the Tas
 
 For most deployments, `true` is fine. Set it to `false` if you need per-researcher audit attribution.
 
----
 
 ## 4. Ensure the dataset and user exist on the FN
 
@@ -150,7 +145,6 @@ curl --location "$FN_HOST/datasets/" \
 
 Linking `repository` to the dataset means any CRD submitted from that GitHub repo will automatically associate with this dataset — no need to specify the dataset ID in every CRD.
 
----
 
 ## 5. Apply the updated values
 
@@ -160,7 +154,6 @@ helm upgrade federatednode federated-node/federated-node \
     --namespace federated-node
 ```
 
----
 
 ## 6. Verify the controller is running
 
@@ -176,7 +169,6 @@ kubectl logs -n fn-controller deployment/analytics-operator
 
 You should see the controller start up and begin watching for CRDs. If it can't reach the FN backend, check that the `fn-controller` namespace can reach `http://backend.<fn-namespace>.svc.cluster.local:5000`.
 
----
 
 ## Values reference
 
@@ -203,7 +195,6 @@ You should see the controller start up and begin watching for CRDs. If it can't 
 | `delivery.other` | `url` | Alternative delivery hostname (no `http://`) | — |
 | `delivery.other` | `auth_type` | Auth type: `Bearer`, `AzCopy`, or `Basic` | — |
 
----
 
 ## Next step
 

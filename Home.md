@@ -8,7 +8,6 @@ Instead of calling the FN API directly, researchers interact with a **GitHub rep
 
 The Task Controller is a separate open-source project: [github.com/Aridhia-Open-Source/federated-node-task-controller](https://github.com/Aridhia-Open-Source/federated-node-task-controller).
 
----
 
 ## When is the Task Controller used?
 
@@ -30,7 +29,6 @@ If you are running a standalone FN and your cluster sits behind a firewall with 
 
 If you are running a standalone FN where researchers can reach the API directly (e.g. on a shared internal network or with a controlled endpoint), you can skip the Task Controller entirely. Researchers submit tasks via direct API calls and retrieve results the same way.
 
----
 
 ## How it works
 
@@ -55,7 +53,6 @@ Researcher           GitHub Repo              Task Controller       Federated No
 4. The Task Controller picks up the CRD and calls the FN API to trigger the task
 5. Once complete, results are pushed to the GitHub repository as `results/<task-id>/<task-id>.tar.gz` on a branch named `<task-id>-results`
 
----
 
 ## Key concepts
 
@@ -67,13 +64,11 @@ Researcher           GitHub Repo              Task Controller       Federated No
 
 **`skipUserAuth`** — By default (`controller.skipUserAuth: true`), the controller runs all tasks as its own internal system user rather than verifying the GitHub identity of whoever submitted the CRD. This is simpler but means all tasks share the same identity in audit logs. When `false`, each task is attributed to the individual researcher. In network deployments, your network operator will specify which setting to use.
 
----
 
 ## Deployment
 
 The Task Controller is bundled as a subchart in the Federated Node Helm chart — enable it with `outboundMode: true` in your `values.yaml` and configure it under `fn-task-controller`.
 
----
 
 ## Next steps
 

@@ -2,7 +2,6 @@
 
 This guide is for **researchers** submitting tasks through GitHub, and for **administrators** monitoring execution.
 
----
 
 ## Before you start
 
@@ -12,7 +11,6 @@ Confirm with your FN administrator that:
 - The GitHub repository is set up and ArgoCD is monitoring it (see [GitHub Setup](./GitHub-Setup))
 - If `skipUserAuth: false` — your GitHub account is linked to an FN user with dataset access
 
----
 
 ## The task definition (CRD)
 
@@ -63,7 +61,6 @@ spec:
     tables: /app/output/tables
 ```
 
----
 
 ## Submitting a task
 
@@ -83,7 +80,6 @@ spec:
 kubectl logs -n fn-controller deployment/analytics-operator -f
 ```
 
----
 
 ## Retrieving results
 
@@ -103,7 +99,6 @@ tar -xzf <task-id>.tar.gz
 
 If your FN has [Task Review](https://github.com/Aridhia-Open-Source/PHEMS_federated_node/wiki/Task-Review) enabled, results will be held until an administrator approves them. There is no automatic notification — coordinate with your administrator.
 
----
 
 ## For administrators: monitoring execution
 
@@ -140,7 +135,6 @@ Lifecycle annotations the controller manages:
 | `tasks.federatednode.com/results: true` | Results fetched and delivered |
 | `tasks.federatednode.com/tries: <1-5>` | Retry count — controller retries failed steps up to 5 times with exponential backoff |
 
----
 
 ## Troubleshooting
 

@@ -4,7 +4,6 @@ Before deploying the Task Controller, you need to set up the GitHub side: a GitH
 
 This is a one-time setup done by whoever administers the federated node.
 
----
 
 ## 1. Create a GitHub App
 
@@ -31,7 +30,6 @@ Finally, **install the App** on your organisation or specific repositories. See 
 
 > **Tip:** The App's "IP allow list" (at the bottom of the App settings page) lets you restrict which IPs can authenticate with it — useful if you want to lock it down to your cluster's egress IP.
 
----
 
 ## 2. Create the GitHub App Kubernetes secret
 
@@ -78,7 +76,6 @@ kubectl create secret generic organization2-repository-results \
     --from-literal "GH_SECRET=$GH_SECRET"
 ```
 
----
 
 ## 3. Set up the GitHub repository
 
@@ -92,7 +89,6 @@ The repository needs at least two branches:
 - A **working branch** (e.g. `main`) — where researchers open PRs
 - A **monitored branch** (e.g. `argocd`) — what ArgoCD watches; changes here trigger task execution
 
----
 
 ## 3.1. Add the GitHub Actions pipeline (optional)
 
@@ -124,7 +120,6 @@ The pipeline template is maintained at [Aridhia-Open-Source/pipelines](https://g
 
 Feel free to copy the template and modify it as you wish, or use it as a reference for building your own GitHub workflows.
 
----
 
 ## 4. Install and configure ArgoCD
 
@@ -132,7 +127,6 @@ ArgoCD watches the monitored branch and applies CRD changes to the cluster when 
 
 Add an ArgoCD Application pointing at your repository's monitored branch and the namespace where the Task Controller is deployed (`fn-controller` by default).
 
----
 
 ## Next step
 
