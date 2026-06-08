@@ -9,7 +9,7 @@ Confirm with your FN administrator that:
 
 - The analytics image you want to run is in a registry registered with the FN
 - The GitHub repository is set up and ArgoCD is monitoring it (see [GitHub Setup](./GitHub-Setup))
-- If `skipUserAuth: false` — your GitHub account is linked to an FN user with dataset access
+- If `skipUserAuth: false` - your GitHub account is linked to an FN user with dataset access
 
 
 ## The task definition (CRD)
@@ -27,7 +27,7 @@ spec:
   image: ghcr.io/your-org/your-analysis-image:1.0
 ```
 
-The `source` and `user` fields are added automatically by the GitHub Actions pipeline when the PR is merged — you don't include them.
+The `source` and `user` fields are added automatically by the GitHub Actions pipeline when the PR is merged - you don't include them.
 
 ### CRD with optional fields
 
@@ -39,7 +39,7 @@ metadata:
 spec:
   image: ghcr.io/your-org/your-analysis-image:1.0
 
-  # Target dataset — if the repository is already linked to a dataset
+  # Target dataset - if the repository is already linked to a dataset
   # via the 'repository' field on the dataset, this can be omitted
   dataset:
     id: 1
@@ -68,7 +68,7 @@ spec:
 
 2. **Open a pull request** targeting the working branch (e.g. `main`)
 
-3. **Get the PR reviewed and merged** — your FN administrator or a designated reviewer approves the PR
+3. **Get the PR reviewed and merged** - your FN administrator or a designated reviewer approves the PR
 
 4. The GitHub Actions pipeline (if configured) enriches the CRD with your GitHub identity and commits it to the ArgoCD-monitored branch
 
@@ -97,7 +97,7 @@ tar -xzf <task-id>.tar.gz
 
 ### If Task Review is enabled
 
-If your FN has [Task Review](https://github.com/Aridhia-Open-Source/PHEMS_federated_node/wiki/Task-Review) enabled, results will be held until an administrator approves them. There is no automatic notification — coordinate with your administrator.
+If your FN has [Task Review](https://github.com/Aridhia-Open-Source/PHEMS_federated_node/wiki/Task-Review) enabled, results will be held until an administrator approves them. There is no automatic notification - coordinate with your administrator.
 
 
 ## For administrators: monitoring execution
@@ -119,7 +119,7 @@ kubectl get pods -n tasks
 kubectl logs -n tasks <pod-name>
 ```
 
-**CRD annotation state** — the controller uses annotations on the CRD to track lifecycle. Useful for debugging:
+**CRD annotation state** - the controller uses annotations on the CRD to track lifecycle. Useful for debugging:
 ```sh
 kubectl get analytics -A
 kubectl describe analytics <crd-name>
@@ -133,7 +133,7 @@ Lifecycle annotations the controller manages:
 | `tasks.federatednode.com/task_id: <id>` | Task has been triggered, ID recorded |
 | `tasks.federatednode.com/done: true` | Task pod has completed |
 | `tasks.federatednode.com/results: true` | Results fetched and delivered |
-| `tasks.federatednode.com/tries: <1-5>` | Retry count — controller retries failed steps up to 5 times with exponential backoff |
+| `tasks.federatednode.com/tries: <1-5>` | Retry count - controller retries failed steps up to 5 times with exponential backoff |
 
 
 ## Troubleshooting
@@ -151,7 +151,7 @@ Lifecycle annotations the controller manages:
 **Results not pushed to GitHub**
 - Check the controller has the correct GitHub App credentials
 - Confirm the App is installed on the results repository with Contents: Write permission
-- Check controller logs for delivery errors — the controller retries up to 5 times with exponential backoff before giving up
+- Check controller logs for delivery errors - the controller retries up to 5 times with exponential backoff before giving up
 
 **`tries` annotation keeps incrementing**
 - The controller is hitting errors and retrying. Describe the CRD for the full annotation history and cross-reference with controller logs to find the failure reason

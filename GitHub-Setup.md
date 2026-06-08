@@ -7,7 +7,7 @@ This is a one-time setup done by whoever administers the federated node.
 
 ## 1. Create a GitHub App
 
-The Task Controller uses a GitHub App to authenticate — it lets the controller read task definitions and push results without relying on personal access tokens. Create one App per FN node for maximum auditability.
+The Task Controller uses a GitHub App to authenticate - it lets the controller read task definitions and push results without relying on personal access tokens. Create one App per FN node for maximum auditability.
 
 If you are being instructed to deploy the Federated Node by an existing federated network (e.g. PHEMS) then these credentials may be provided to you by the administrators of that network, in which case you may skip this step.
 
@@ -22,13 +22,13 @@ Follow the [official GitHub documentation](https://docs.github.com/en/apps/creat
 - Members: Read Only
 
 After creation you need three things from the App settings page:
-- **Client ID** — shown on the App's settings page
-- **Private key** — generate and download a `.pem` file from the App page
-- **Client Secret** — generate one on the App page
+- **Client ID** - shown on the App's settings page
+- **Private key** - generate and download a `.pem` file from the App page
+- **Client Secret** - generate one on the App page
 
 Finally, **install the App** on your organisation or specific repositories. See [GitHub's installation docs](https://docs.github.com/en/apps/using-github-apps/installing-your-own-github-app).
 
-> **Tip:** The App's "IP allow list" (at the bottom of the App settings page) lets you restrict which IPs can authenticate with it — useful if you want to lock it down to your cluster's egress IP.
+> **Tip:** The App's "IP allow list" (at the bottom of the App settings page) lets you restrict which IPs can authenticate with it - useful if you want to lock it down to your cluster's egress IP.
 
 
 ## 2. Create the GitHub App Kubernetes secret
@@ -54,7 +54,7 @@ kubectl create secret generic <secret-name> \
     --from-literal "GH_SECRET=$GH_SECRET"
 ```
 
-Note the secret name — you'll need it when configuring `idp.github.secret_name` in your values file.
+Note the secret name - you'll need it when configuring `idp.github.secret_name` in your values file.
 
 #### Multiple repository setup
 
@@ -86,8 +86,8 @@ Create (or designate) a repository where:
 - The Task Controller pushes results (this can be the same repo or a different one)
 
 The repository needs at least two branches:
-- A **working branch** (e.g. `main`) — where researchers open PRs
-- A **monitored branch** (e.g. `argocd`) — what ArgoCD watches; changes here trigger task execution
+- A **working branch** (e.g. `main`) - where researchers open PRs
+- A **monitored branch** (e.g. `argocd`) - what ArgoCD watches; changes here trigger task execution
 
 
 ## 3.1. Add the GitHub Actions pipeline (optional)

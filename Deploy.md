@@ -8,9 +8,9 @@ This guide assumes you have:
 
 ## How deployment works
 
-From FN v1.0.0, the Task Controller is bundled as a subchart in the Federated Node Helm chart. You enable and configure it in your existing `values.yaml` — no separate `helm install` is needed.
+From FN v1.0.0, the Task Controller is bundled as a subchart in the Federated Node Helm chart. You enable and configure it in your existing `values.yaml` - no separate `helm install` is needed.
 
-The controller runs in its own namespace (`fn-controller` by default) and communicates with the FN backend over the cluster's internal network — it never needs an inbound connection from outside.
+The controller runs in its own namespace (`fn-controller` by default) and communicates with the FN backend over the cluster's internal network - it never needs an inbound connection from outside.
 
 On first deployment, the chart automatically creates an internal system user (`controller@fn.com`) in Keycloak that the controller uses to authenticate its API calls to the FN backend. You don't need to create this user manually.
 
@@ -115,7 +115,7 @@ For most deployments, `true` is fine. Set it to `false` if you need per-research
 
 ## 4. Ensure the dataset and user exist on the FN
 
-Before the controller can trigger tasks on behalf of researchers, the target dataset must exist in the FN. If you're using `skipUserAuth: true` the controller's system user already has admin access — just ensure the dataset is registered.
+Before the controller can trigger tasks on behalf of researchers, the target dataset must exist in the FN. If you're using `skipUserAuth: true` the controller's system user already has admin access - just ensure the dataset is registered.
 
 Get an admin token:
 
@@ -143,7 +143,7 @@ curl --location "$FN_HOST/datasets/" \
     }'
 ```
 
-Linking `repository` to the dataset means any CRD submitted from that GitHub repo will automatically associate with this dataset — no need to specify the dataset ID in every CRD.
+Linking `repository` to the dataset means any CRD submitted from that GitHub repo will automatically associate with this dataset - no need to specify the dataset ID in every CRD.
 
 
 ## 5. Apply the updated values
@@ -177,23 +177,23 @@ You should see the controller start up and begin watching for CRDs. If it can't 
 | `installCRDs` | | Install CRDs | `true` |
 | `controller` | `tag` | Docker image tag | Chart `appVersion` |
 | `controller` | `skipUserAuth` | Skip GitHub identity verification | `true` |
-| `controller` | `vol_path` | Internal volume mount path | — |
+| `controller` | `vol_path` | Internal volume mount path | - |
 | `namespaces` | `controller` | Namespace for controller pods | `fn-controller` |
 | `namespaces` | `keycloak` | Keycloak namespace (must match FN) | `keycloak` |
 | `namespaces` | `tasks` | Tasks namespace (must match FN) | `tasks` |
 | `storage` | `capacity` | Persistent storage allocation | `1Gi` |
-| `storage.azure` | `secretName` | Azure Storage Account secret name | — |
-| `storage.azure` | `shareName` | Azure file share name | — |
-| `storage.nfs` | `url` | NFS server hostname or IP | — |
-| `storage.nfs` | `path` | NFS export path | — |
-| `storage.local` | `path` | Host path for controller data | — |
-| `idp.github` | `secret_name` | Secret containing GitHub App credentials | — |
-| `idp.github` | `secret_key` | Key in secret for the client secret | — |
-| `idp.github` | `clientid_key` | Key in secret for the client ID | — |
-| `idp.github` | `orgAndRepo` | GitHub `org/repo` researchers submit from | — |
-| `delivery.github` | `repository` | GitHub `org/repo` where results are pushed | — |
-| `delivery.other` | `url` | Alternative delivery hostname (no `http://`) | — |
-| `delivery.other` | `auth_type` | Auth type: `Bearer`, `AzCopy`, or `Basic` | — |
+| `storage.azure` | `secretName` | Azure Storage Account secret name | - |
+| `storage.azure` | `shareName` | Azure file share name | - |
+| `storage.nfs` | `url` | NFS server hostname or IP | - |
+| `storage.nfs` | `path` | NFS export path | - |
+| `storage.local` | `path` | Host path for controller data | - |
+| `idp.github` | `secret_name` | Secret containing GitHub App credentials | - |
+| `idp.github` | `secret_key` | Key in secret for the client secret | - |
+| `idp.github` | `clientid_key` | Key in secret for the client ID | - |
+| `idp.github` | `orgAndRepo` | GitHub `org/repo` researchers submit from | - |
+| `delivery.github` | `repository` | GitHub `org/repo` where results are pushed | - |
+| `delivery.other` | `url` | Alternative delivery hostname (no `http://`) | - |
+| `delivery.other` | `auth_type` | Auth type: `Bearer`, `AzCopy`, or `Basic` | - |
 
 
 ## Next step
