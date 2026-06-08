@@ -18,7 +18,7 @@ Confirm with your FN administrator that:
 
 A task is submitted as a YAML file committed to the designated GitHub repository. The file defines a Kubernetes Custom Resource of kind `Analytics`.
 
-### Minimal CRD (v1.8.0+)
+### Minimal CRD
 
 ```yaml
 apiVersion: tasks.federatednode.com/v1
@@ -61,18 +61,6 @@ spec:
   outputs:
     figures: /app/output/figures
     tables: /app/output/tables
-```
-
-### v1.7.0 and older
-
-```yaml
-apiVersion: tasks.federatednode.com/v1
-kind: Analytics
-metadata:
-  name: my-analysis-jan-2025
-spec:
-  image: ghcr.io/your-org/your-analysis-image:1.0
-  project: project-name
 ```
 
 ---

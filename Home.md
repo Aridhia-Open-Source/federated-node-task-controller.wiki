@@ -71,9 +71,7 @@ Researcher           GitHub Repo              Task Controller       Federated No
 
 ## Deployment
 
-From **FN v1.0.0**, the Task Controller is bundled as a subchart — enable it with `outboundMode: true` in your `values.yaml` and configure it under `fn-task-controller`.
-
-Before FN v1.0.0, it must be installed separately. See the [Task Controller repository](https://github.com/Aridhia-Open-Source/federated-node-task-controller).
+The Task Controller is bundled as a subchart in the Federated Node Helm chart — enable it with `outboundMode: true` in your `values.yaml` and configure it under `fn-task-controller`.
 
 ---
 
