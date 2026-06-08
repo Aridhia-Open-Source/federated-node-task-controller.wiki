@@ -1,30 +1,84 @@
-# Federated Node Task Controller (FNTC)
+# Task Controller Overview
 
-_For the time being is on a separate repo, it might get merged in the main Federated Node one: [PHEMS_federated_node](https://github.com/Aridhia-Open-Source/PHEMS_federated_node)_
+## What is the Task Controller?
 
+The **Federated Node Task Controller (FNTC)** is a component that enables the FN to operate in **outbound-only mode** — where the cluster makes outbound calls to GitHub rather than accepting inbound API calls from researchers.
 
-This python controller aims to monitor a CRD which is defined in [this manifest](./k8s/crd.yaml) and translate it into an internal request to the federated node to `POST /tasks`.
+Instead of calling the FN API directly, researchers interact with a **GitHub repository**. The Task Controller monitors that repository and, when a new task is submitted and merged, calls the FN API internally from within the cluster, waits for the task to complete, and pushes results back to GitHub.
 
-After creating a task successfully, it will periodically check for the status and push the results, once the pod completes, ideally outside the environment.
+The Task Controller is a separate open-source project: [github.com/Aridhia-Open-Source/federated-node-task-controller](https://github.com/Aridhia-Open-Source/federated-node-task-controller).
 
-### Pre 1.8.0 version
-#### Assumption
-GitHub should be set as IdP (Identity Provider) in the FN keycloak, so that the user that triggers the task from GH, can be mapped with the internal permission system, basically acting as a bridge between analytics code and the Data Permission Platform.
+---
 
-### How does this work?
-Let's imagine that the source code to run some analytics is hosted in github in repo `average_analysis`.
+## When is the Task Controller used?
 
-In this repo there will be a folder where the CRD defined [here](./k8s/crd.yaml) is hosted as template.
+There are two common scenarios.
 
-ArgoCD will start monitoring this repo on a dedicated branch, set to read-only for all users, except the Admins.
+### Federated network deployments (most common)
 
-There will also be a pipeline (i.e [example](./pipeline-template.yml)) that refers to another actions template (provided by us), which takes care of (upon merge to a user-defined branch) merging the CRD changes to a third branch (i.e. `monitor`) which ArgoCD is monitoring for changes.
+In a multi-institution federated network — such as PHEMS — the **network operator** typically mandates that all member nodes use outbound mode, regardless of whether individual institutions could technically accept inbound connections.
 
-It also injects the username on the PR author dynamically (not anymore from v 1.8.0).
+This is a deliberate design choice: it ensures a consistent, auditable task submission workflow across every node in the network. Researchers submit tasks through a single GitHub-based process, and the network operator can govern what runs across all sites without each institution needing to expose any APIs externally.
 
-The researcher would then open a PR that aims to modify the CRD template, or add a new one. Once merged we expect ArgoCD to detect the change, and create the CRD entity.
+If you are joining an existing federated network, check with your network operator whether outbound mode is required — it usually is, and they will provide the GitHub repository details and any network-specific configuration.
 
-This will then cause the controller to start its active work.
-A workflow event is summarised below:
+### Standalone deployments with connectivity constraints
 
-![image](https://github.com/user-attachments/assets/8233d6a9-1ad3-4bcd-829f-b4ff4a957d38)
+If you are running a standalone FN and your cluster sits behind a firewall with no inbound ports open, the Task Controller solves this: the cluster only needs outbound HTTPS access to GitHub, not inbound access from anywhere.
+
+### When you don't need it
+
+If you are running a standalone FN where researchers can reach the API directly (e.g. on a shared internal network or with a controlled endpoint), you can skip the Task Controller entirely. Researchers submit tasks via direct API calls and retrieve results the same way.
+
+---
+
+## How it works
+
+```
+Researcher           GitHub Repo              Task Controller       Federated Node
+    |                     |                         |                     |
+    |--creates PR-------->|                         |                     |
+    |  (task CRD file)    |                         |                     |
+    |                     |<----ArgoCD monitors-----|                     |
+    |                     |     applies on merge    |                     |
+    |                     |                         |--calls FN API------>|
+    |                     |                         |                     |--runs task pod
+    |                     |                         |<----polls status--->|
+    |                     |<--pushes results--------|                     |
+    |<--reviews results---|                         |                     |
+    |  (branch: <id>-results)                       |                     |
+```
+
+1. A researcher submits a task by opening a PR that adds a task definition file (a Kubernetes Custom Resource, or CRD) to the designated GitHub repository
+2. An admin reviews and merges the PR
+3. ArgoCD detects the change and applies the CRD to the Kubernetes cluster
+4. The Task Controller picks up the CRD and calls the FN API to trigger the task
+5. Once complete, results are pushed to the GitHub repository as `results/<task-id>/<task-id>.tar.gz` on a branch named `<task-id>-results`
+
+---
+
+## Key concepts
+
+**GitHub App** — The Task Controller authenticates to GitHub using a GitHub App (similar to a service principal). This lets it read task definitions and push results without relying on personal credentials.
+
+**ArgoCD** — A GitOps tool that watches a branch in your GitHub repository and applies Kubernetes resource changes automatically when PRs are merged. The Task Controller relies on ArgoCD to detect new CRDs.
+
+**CRD (Custom Resource)** — The task definition file a researcher commits to GitHub. It specifies the analytics image to run, and optionally the dataset, environment variables, and output paths.
+
+**`skipUserAuth`** — By default (`controller.skipUserAuth: true`), the controller runs all tasks as its own internal system user rather than verifying the GitHub identity of whoever submitted the CRD. This is simpler but means all tasks share the same identity in audit logs. When `false`, each task is attributed to the individual researcher. In network deployments, your network operator will specify which setting to use.
+
+---
+
+## Deployment
+
+From **FN v1.0.0**, the Task Controller is bundled as a subchart — enable it with `outboundMode: true` in your `values.yaml` and configure it under `fn-task-controller`.
+
+Before FN v1.0.0, it must be installed separately. See the [Task Controller repository](https://github.com/Aridhia-Open-Source/federated-node-task-controller).
+
+---
+
+## Next steps
+
+1. [GitHub Setup](./GitHub-Setup) — create the GitHub App, repository, and pipeline
+2. [Deploy](./Deploy) — configure and deploy
+3. [Running Tasks](./Running-Tasks) — how researchers submit tasks and retrieve results
