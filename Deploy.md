@@ -182,8 +182,10 @@ You should see the controller start up and begin watching for CRDs. If it can't 
 | `namespaces` | `keycloak` | Keycloak namespace (must match FN) | `keycloak` |
 | `namespaces` | `tasks` | Tasks namespace (must match FN) | `tasks` |
 | `storage` | `capacity` | Persistent storage allocation | `1Gi` |
+| `storage` | `mountOptions` | List of mount options passed to the storage volume | `[]` |
 | `storage.azure` | `secretName` | Azure Storage Account secret name | - |
 | `storage.azure` | `shareName` | Azure file share name | - |
+| `storage.azure` | `provisioner` | Override the Azure storage class provisioner | `disk.csi.azure.com` |
 | `storage.nfs` | `url` | NFS server hostname or IP | - |
 | `storage.nfs` | `path` | NFS export path | - |
 | `storage.local` | `path` | Host path for controller data | - |
